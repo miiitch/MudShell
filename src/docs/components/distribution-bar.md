@@ -11,6 +11,7 @@ sets a `Tone`.
 | `Segments` | `IEnumerable<MbxDistributionSegment>?` | `null` | `MbxDistributionSegment(string Label, double Value, string? Icon = null, MbxTone Tone = Default)`. Non-positive values are ignored |
 | `MaxSegments` | `int` | `5` | Segments shown individually |
 | `OtherLabel` | `string` | `"Other"` | Label of the folded segment |
+| `Colors` | `IReadOnlyList<string>?` | `null` | CSS colors by rank, cycling. Toned segments keep their tone and "Other" stays neutral; null keeps the primary ramp. |
 | `Class`, `AdditionalAttributes` | | | Extra class; splatted attributes |
 
 ## Example

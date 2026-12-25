@@ -55,6 +55,24 @@
                    Label="@(IsSplitColorRoles ? "Split colour roles" : "Unified colour roles")" />
     </MudStack>
 
+    <MudStack>
+        <MudSwitch T="bool"
+                   Color="Color.Primary"
+                   Value="@IsDarkRail"
+                   ValueChanged="@OnNavigationToneChanged"
+                   data-testid="theme-navigation-tone"
+                   Label="@(IsDarkRail ? "Dark rail" : "Themed rail")" />
+    </MudStack>
+
+    <MudStack>
+        <MudSwitch T="bool"
+                   Color="Color.Primary"
+                   Value="@IsSolidNav"
+                   ValueChanged="@OnNavEmphasisChanged"
+                   data-testid="theme-nav-emphasis"
+                   Label="@(IsSolidNav ? "Solid active entry" : "Subtle active entry")" />
+    </MudStack>
+
 </MudStack>
 
 @code {
@@ -87,6 +105,16 @@
 
     private void OnColorRolesChanged(bool split) =>
         ThemeState.SetColorRoles(split ? MdsColorRoles.Split : MdsColorRoles.Unified);
+
+    private bool IsDarkRail => ThemeState.NavigationTone == MdsNavigationTone.Dark;
+
+    private void OnNavigationToneChanged(bool dark) =>
+        ThemeState.SetNavigationTone(dark ? MdsNavigationTone.Dark : MdsNavigationTone.Theme);
+
+    private bool IsSolidNav => ThemeState.NavEmphasis == MdsNavEmphasis.Solid;
+
+    private void OnNavEmphasisChanged(bool solid) =>
+        ThemeState.SetNavEmphasis(solid ? MdsNavEmphasis.Solid : MdsNavEmphasis.Subtle);
 
     public void Dispose() => ThemeState.Changed -= OnThemeChanged;
 }

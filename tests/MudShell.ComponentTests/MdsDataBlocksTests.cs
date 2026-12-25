@@ -179,6 +179,53 @@ public class MdsDataBlocksTests
     }
 
     [Fact]
+    public void Should_ColorSegmentsAndSwatchesByRank_When_ColorsSet()
+    {
+        using var context = NewContext();
+        var segments = Enumerable.Range(1, 5).Select(i => new MbxDistributionSegment($"S{i}", i * 10)).ToList();
+
+        var rendered = context.RenderComponent<MdsDistributionBar>(p => p
+            .Add(c => c.Segments, segments).Add(c => c.MaxSegments, 3).Add(c => c.Colors, ["#111111", "#222222"]));
+
+        string[] expected = ["background:#111111", "background:#222222", "background:#111111", "background:var(--mud-palette-text-disabled)"];
+        Assert.Equal(expected, rendered.FindAll(".mds-dist-swatch").Select(e => e.GetAttribute("style")!));
+        var segs = rendered.FindAll(".mds-dist-seg");
+        Assert.All(segs.Zip(expected), pair => Assert.EndsWith(pair.Second, pair.First.GetAttribute("style")));
+    }
+
+    [Fact]
+    public void Should_KeepToneColor_When_ColorsSetAndSegmentHasTone()
+    {
+        using var context = NewContext();
+
+        var rendered = context.RenderComponent<MdsDistributionBar>(p => p
+            .Add(c => c.Segments, new[]
+            {
+                new MbxDistributionSegment("Pass", 50),
+                new MbxDistributionSegment("Fail", 5, Tone: MbxTone.Danger),
+            })
+            .Add(c => c.Colors, ["#111111", "#222222"]));
+
+        var segs = rendered.FindAll(".mds-dist-seg");
+        Assert.Contains("background:#111111", segs[0].GetAttribute("style"));
+        Assert.Contains("mds-tone-bg-danger", segs[1].ClassList);
+        Assert.DoesNotContain("background", segs[1].GetAttribute("style"));
+        Assert.Null(rendered.FindAll(".mds-dist-swatch")[1].GetAttribute("style"));
+    }
+
+    [Fact]
+    public void Should_UsePrimaryRamp_When_ColorsEmpty()
+    {
+        using var context = NewContext();
+
+        var rendered = context.RenderComponent<MdsDistributionBar>(p => p
+            .Add(c => c.Segments, new[] { new MbxDistributionSegment("A", 1) })
+            .Add(c => c.Colors, Array.Empty<string>()));
+
+        Assert.Contains("color-mix", rendered.Find(".mds-dist-seg").GetAttribute("style"));
+    }
+
+    [Fact]
     public void Should_RenderNothing_When_NoPositiveSegments()
     {
         using var context = NewContext();

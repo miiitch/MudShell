@@ -16,6 +16,9 @@ public sealed class ThemeState
     public MdsDensity Density { get; private set; } = MdsDensity.Comfortable;
     public MdsColorRoles ColorRoles { get; private set; } = MdsColorRoles.Unified;
 
+    public MdsNavigationTone NavigationTone { get; private set; } = MdsNavigationTone.Theme;
+    public MdsNavEmphasis NavEmphasis { get; private set; } = MdsNavEmphasis.Subtle;
+
     public IReadOnlyList<MbxTheme.PresetInfo> Presets => MbxTheme.Presets;
 
     public void SetDarkMode(bool isDarkMode)
@@ -76,6 +79,24 @@ public sealed class ThemeState
             return;
 
         ColorRoles = colorRoles;
+        Changed?.Invoke();
+    }
+
+    public void SetNavigationTone(MdsNavigationTone tone)
+    {
+        if (NavigationTone == tone)
+            return;
+
+        NavigationTone = tone;
+        Changed?.Invoke();
+    }
+
+    public void SetNavEmphasis(MdsNavEmphasis emphasis)
+    {
+        if (NavEmphasis == emphasis)
+            return;
+
+        NavEmphasis = emphasis;
         Changed?.Invoke();
     }
 

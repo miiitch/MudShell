@@ -40,6 +40,13 @@
 
     [Parameter] public string OtherLabel { get; set; } = "Other";
 
+    /// <summary>
+    /// Optional CSS colors assigned by rank (largest segment first, cycling when there are more segments than
+    /// colors). Segments with a tone keep it and "Other" stays neutral. When null or empty, a single-hue ramp of
+    /// the primary color is used.
+    /// </summary>
+    [Parameter] public IReadOnlyList<string>? Colors { get; set; }
+
     [Parameter] public string? Class { get; set; }
 
     private List<Item> _items = [];
@@ -88,11 +95,12 @@
 
     private string? SwatchStyle(Item item) => Shade(item) is { } shade ? $"background:{shade}" : null;
 
-    /// <summary>Single-ramp shade by rank (darkest first); "Other" is neutral; null when a tone is set.</summary>
+    /// <summary>Color by rank (<see cref="Colors"/>, else a single ramp, darkest first); "Other" is neutral; null when a tone is set.</summary>
     private string? Shade(Item item)
     {
         if (item.Tone != MbxTone.Default) return null;
         if (item.IsOther) return "var(--mud-palette-text-disabled)";
+        if (Colors is { Count: > 0 }) return Colors[item.Rank % Colors.Count];
         var steps = Math.Max(1, Math.Min(MaxSegments, _items.Count) - 1);
         var percent = 100 - (int)Math.Round(55.0 * item.Rank / Math.Max(steps, 1));
         return $"color-mix(in srgb, var(--mud-palette-primary) {Math.Max(percent, 30)}%, var(--mud-palette-surface))";

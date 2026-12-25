@@ -82,6 +82,38 @@ its active entry and hover background. Entries without an accent keep the intera
 <MdsContextNavPanel Tree="@tree" Accent="#60A5FA" />
 ```
 
+## Dark navigation rail
+
+`NavigationTone="MdsNavigationTone.Dark"` on `MdsAppShell` keeps the navigation rail dark in light mode. Only the rail
+changes: the context panel, the page, the mobile bars and popovers opened from the rail keep the theme. It applies to
+the palette background only, and dark mode is unaffected. The default (`Theme`) renders exactly as before.
+
+```razor
+<MdsAppShell NavigationTone="MdsNavigationTone.Dark" ...>
+```
+
+Override the rail colors with these properties, on `:root` or any ancestor of the shell:
+
+| Variable | Default |
+|---|---|
+| `--mbx-rail-bg` | `#141B2D` |
+| `--mbx-rail-text` | `#FFFFFF` |
+| `--mbx-rail-text-secondary` | `#AEB9D0` |
+| `--mbx-rail-divider` | `#2C3650` |
+| `--mbx-rail-interactive` | `#6CB6FF` |
+
+The primary color and section accents are yours: check that they stay readable on the rail background.
+
+## Active entry emphasis
+
+`ActiveNavEmphasis="MdsNavEmphasis.Solid"` fills the active entry of the rail and the context panel with its accent
+(the section accent if there is one, otherwise the interactive color). Text and icon are white in light mode, and near
+black in dark mode and on the dark rail. Choose accents that contrast with that text. The default is `Subtle`.
+
+```razor
+<MdsAppShell ActiveNavEmphasis="MdsNavEmphasis.Solid" ...>
+```
+
 ## Dark theme usage
 
 `MdsAppShell` already wires the theme, so explicit configuration is optional unless you need custom branding. The new `Lime` preset is the Orrik-style dark option.

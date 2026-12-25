@@ -318,6 +318,110 @@
     background: transparent;
 }
 
+/* ── Navigation tone: dark rail ───────────────────────────────────────
+   Opt-in (MdsAppShell NavigationTone="MdsNavigationTone.Dark"), palette mode in light theme only. The
+   palette and shell tokens are redeclared on the rail drawer, so everything rendered in it (bottom slot
+   included) follows; popovers render outside the drawer and keep the theme. The --mbx-rail-* properties
+   are only read here, never declared, so a host can set them at any ancestor. */
+.mbx-shell.mbx-nav-dark.mbx-light.mbx-mode-palette ::deep .mud-drawer.mbx-sidebar {
+    --mud-palette-text-primary:        var(--mbx-rail-text, #FFFFFF);
+    --mud-palette-text-secondary:      var(--mbx-rail-text-secondary, #AEB9D0);
+    --mud-palette-action-default:      var(--mbx-rail-text-secondary, #AEB9D0);
+    --mud-palette-drawer-text:         var(--mbx-rail-text-secondary, #AEB9D0);
+    --mud-palette-drawer-icon:         var(--mbx-rail-text-secondary, #AEB9D0);
+    --mud-palette-lines-default:       var(--mbx-rail-divider, #2C3650);
+    --mud-palette-divider:             var(--mbx-rail-divider, #2C3650);
+    --mud-palette-background-gray:     var(--mbx-rail-bg, #141B2D);
+    --mud-palette-action-default-hover: color-mix(in srgb, var(--mbx-rail-text, #FFFFFF) 10%, transparent);
+    --mud-palette-action-disabled:     color-mix(in srgb, var(--mbx-rail-text, #FFFFFF) 35%, transparent);
+    --mbx-interactive:                 var(--mbx-rail-interactive, #6CB6FF);
+    --mbx-focus-ring:                  color-mix(in srgb, var(--mbx-interactive) 56%, transparent);
+    --mbx-subtle-bg:                   color-mix(in srgb, var(--mbx-interactive) 16%, transparent);
+    --mbx-subtle-bg-hover:             color-mix(in srgb, var(--mbx-interactive) 24%, transparent);
+    --mbx-nav-hover-bg:                color-mix(in srgb, var(--mbx-rail-text, #FFFFFF) 10%, transparent);
+    --mbx-sidebar-separator:           var(--mbx-rail-divider, #2C3650);
+    background: var(--mbx-rail-bg, #141B2D);
+    color: var(--mud-palette-text-secondary);
+}
+
+/* The shell background shows behind the context panel's rounded corners: it continues the rail. */
+.mbx-shell.mbx-nav-dark.mbx-light.mbx-mode-palette.mbx-has-context-panel {
+    background: var(--mbx-rail-bg, #141B2D);
+}
+
+/* ── Active entry: solid ──────────────────────────────────────────────
+   Opt-in (MdsAppShell ActiveNavEmphasis="MdsNavEmphasis.Solid"). !important only where the component
+   stylesheets being overridden already use it. */
+.mbx-shell.mbx-nav-solid {
+    --mbx-nav-solid-fg: #0B0F18;
+}
+
+.mbx-shell.mbx-nav-solid.mbx-light {
+    --mbx-nav-solid-fg: #FFFFFF;
+}
+
+/* The dark rail's accents are light colours: dark text on them, also in light mode. */
+.mbx-shell.mbx-nav-solid.mbx-nav-dark.mbx-light.mbx-mode-palette ::deep .mud-drawer.mbx-sidebar {
+    --mbx-nav-solid-fg: #0B0F18;
+}
+
+.mbx-shell.mbx-nav-solid ::deep .mbx-context-mud-nav .mud-nav-item.mbx-context-nav-active .mud-nav-link {
+    color: var(--mbx-nav-solid-fg) !important;
+    background-color: var(--mbx-interactive, var(--mud-palette-primary)) !important;
+    font-weight: 600 !important;
+}
+
+.mbx-shell.mbx-nav-solid ::deep .mbx-context-mud-nav .mud-nav-item.mbx-context-nav-active .mud-nav-link .mud-nav-link-icon {
+    color: var(--mbx-nav-solid-fg) !important;
+}
+
+.mbx-shell.mbx-nav-solid ::deep .mbx-context-collapsed-link.mbx-context-collapsed-link-active {
+    color: var(--mbx-nav-solid-fg);
+    background-color: var(--mbx-interactive, var(--mud-palette-primary));
+}
+
+.mbx-shell.mbx-nav-solid ::deep .mbx-sidebar .mbx-sidebar-icon-link.mbx-sidebar-icon-link-active,
+.mbx-shell.mbx-nav-solid ::deep .mbx-sidebar .mbx-sidebar-nav-icon-link.mbx-sidebar-nav-icon-link-active {
+    color: var(--mbx-nav-solid-fg);
+    background-color: var(--mbx-nav-item-accent, var(--mbx-interactive, var(--mud-palette-primary)));
+}
+
+.mbx-shell.mbx-nav-solid ::deep .mbx-sidebar .mbx-sidebar-mud-nav .mud-nav-item.mbx-nav-link-active .mud-nav-link,
+.mbx-shell.mbx-nav-solid ::deep .mbx-sidebar .mbx-sidebar-nav .mud-nav-link.mbx-nav-link-active {
+    color: var(--mbx-nav-solid-fg) !important;
+    background-color: var(--mbx-nav-item-accent, var(--mbx-interactive, var(--mud-palette-primary))) !important;
+    font-weight: 600 !important;
+}
+
+.mbx-shell.mbx-nav-solid ::deep .mbx-sidebar .mbx-sidebar-mud-nav .mud-nav-item.mbx-nav-link-active .mud-nav-link .mud-nav-link-icon,
+.mbx-shell.mbx-nav-solid ::deep .mbx-sidebar .mbx-sidebar-nav .mud-nav-link.mbx-nav-link-active .mud-nav-link-icon {
+    color: var(--mbx-nav-solid-fg) !important;
+}
+
+/* Count badges and dots inside a solid entry take its text colour, on a translucent background. */
+.mbx-shell.mbx-nav-solid ::deep .mbx-context-nav-active [class*="mds-nav-badge-"],
+.mbx-shell.mbx-nav-solid ::deep .mbx-context-collapsed-link-active [class*="mds-nav-badge-"],
+.mbx-shell.mbx-nav-solid ::deep .mbx-sidebar .mbx-nav-link-active [class*="mds-nav-badge-"],
+.mbx-shell.mbx-nav-solid ::deep .mbx-sidebar .mbx-sidebar-nav-icon-link-active [class*="mds-nav-badge-"] {
+    --mds-badge-color: currentColor;
+}
+
+.mbx-shell.mbx-nav-solid ::deep .mbx-context-collapsed-link-active .mds-nav-badge-overlay,
+.mbx-shell.mbx-nav-solid ::deep .mbx-sidebar .mbx-sidebar-nav-icon-link-active .mds-nav-badge-overlay {
+    box-shadow: none;
+}
+
+/* The solid fill hides MudBlazor's background-based focus cue: draw an inner ring instead. */
+.mbx-shell.mbx-nav-solid ::deep .mbx-context-nav-active .mud-nav-link:focus-visible,
+.mbx-shell.mbx-nav-solid ::deep .mbx-context-collapsed-link-active:focus-visible,
+.mbx-shell.mbx-nav-solid ::deep .mbx-sidebar .mbx-sidebar-icon-link-active:focus-visible,
+.mbx-shell.mbx-nav-solid ::deep .mbx-sidebar .mbx-sidebar-nav-icon-link-active:focus-visible,
+.mbx-shell.mbx-nav-solid ::deep .mbx-sidebar .mbx-nav-link-active .mud-nav-link:focus-visible,
+.mbx-shell.mbx-nav-solid ::deep .mbx-sidebar .mud-nav-link.mbx-nav-link-active:focus-visible {
+    outline: 2px solid var(--mbx-nav-solid-fg);
+    outline-offset: -4px;
+}
+
 /* ── Utility classes ─────────────────────────────────────────────────── */
 ::deep .mds-u-inline-title {
     display: inline-flex;
@@ -444,6 +548,10 @@
         box-shadow: -20px 0 0 0 var(--mud-palette-drawer-background), 8px 0 32px rgba(0, 0, 0, 0.35);
     }
 
+    .mbx-shell.mbx-nav-dark.mbx-light.mbx-mode-palette.mbx-has-context-panel:not(.mbx-responsive-desktop) .mbx-context-panel {
+        box-shadow: -20px 0 0 0 var(--mbx-rail-bg, #141B2D), 8px 0 32px rgba(0, 0, 0, 0.35);
+    }
+
     .mbx-shell:not(.mbx-responsive-desktop) .mbx-nav-scrim {
         position: fixed;
         /* Start at the rail's edge: the rail stays undimmed and clickable, and matches the corner fill. */
@@ -452,6 +560,11 @@
 }
 
 @media (max-width: 599.98px) {
+    /* No rail, so no dark tone either. */
+    .mbx-shell.mbx-nav-dark.mbx-light.mbx-mode-palette.mbx-has-context-panel:not(.mbx-responsive-desktop) {
+        background: var(--mud-palette-drawer-background);
+    }
+
     /* No rail: its content is replaced by the bottom bar (MdsBottomNav). */
     .mbx-shell:not(.mbx-responsive-desktop) ::deep .mud-drawer.mbx-sidebar {
         display: none !important;
